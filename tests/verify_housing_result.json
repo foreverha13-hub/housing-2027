@@ -1,0 +1,3197 @@
+{
+ "as_of": "2026-12-27",
+ "constants": {
+  "asOf": "2026-12-27",
+  "guarantee": {
+   "none2026": {
+    "metro": 0.8,
+    "other": 0.9
+   },
+   "none2027": {
+    "metro": 0.8,
+    "other": 0.9
+   },
+   "one2026": {
+    "metro": 0.8,
+    "other": 0.9
+   },
+   "one2027": {
+    "metro": 0.7,
+    "other": 0.8
+   }
+  },
+  "netAsset": {
+   "buy2026": 51100,
+   "buy2027": 53900,
+   "rent2026": 34500,
+   "rent2027": 37400
+  },
+  "dsr": {
+   "metroAdd": 3.0,
+   "localAdd": 0.75,
+   "defaultLimit": 40
+  },
+  "tax": {
+   "payCap": 300,
+   "rate": 0.4,
+   "salaryCap": 7000,
+   "maxDeduct": 120
+  },
+  "youth": {
+   "ageMin": 19,
+   "ageMax": 34,
+   "incomeCap": 7000
+  },
+  "oldAccountDeadline": "2027-09-30",
+  "cheongyakMax": 84
+ },
+ "cases_total": 121,
+ "cases": {
+  "jeonse": 42,
+  "net": 10,
+  "dsr": 15,
+  "cheongyak": 34,
+  "tax": 9,
+  "youth": 7,
+  "days": 4
+ },
+ "checks_total": 131,
+ "checks_passed": 131,
+ "failures": [],
+ "all_ok": true,
+ "case_data": {
+  "jeonse": [
+   {
+    "id": "blocked_300m",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "blocked",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "blocked_500m",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 50000
+    },
+    "expect": {
+     "status": "blocked",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 40000,
+     "amount2027": 35000,
+     "amountDiff": 5000
+    }
+   },
+   {
+    "id": "exception_legal",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "legal",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "exception",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "exception_succession",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "succession",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "exception",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "exception_deposit",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "deposit",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "exception",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "exception_moveout",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "moveout",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "exception",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "exception_committee",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "committee",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "exception",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "grace_renewal",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "renewal",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "grace",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "grace_new",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "new",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "grace",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "grace_and_exception",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "legal",
+     "grace": "renewal",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "exception",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "family_rent",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "family",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "no_rent",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "none",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "lived_yes",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "nonapt",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "other_region_one",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "other",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "none_metro",
+    "input": {
+     "homes": "none",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "none_ok",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.8,
+     "amount2026": 24000,
+     "amount2027": 24000,
+     "amountDiff": 0
+    }
+   },
+   {
+    "id": "none_other",
+    "input": {
+     "homes": "none",
+     "kind": "apt",
+     "region": "other",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "none_ok",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.9,
+     "amount2026": 27000,
+     "amount2027": 27000,
+     "amountDiff": 0
+    }
+   },
+   {
+    "id": "many",
+    "input": {
+     "homes": "many",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "many",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": null,
+     "ratio2027": null,
+     "amount2026": null,
+     "amount2027": null,
+     "amountDiff": null
+    }
+   },
+   {
+    "id": "matrix_apt_metro_other_no",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "blocked",
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "all": true,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_metro_other_yes",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_metro_family_no",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "family",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_metro_family_yes",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "family",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_metro_none_no",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "none",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_metro_none_yes",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "metro",
+     "rent": "none",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": true,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_other_other_no",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "other",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_other_other_yes",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "other",
+     "rent": "other",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_other_family_no",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "other",
+     "rent": "family",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_other_family_yes",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "other",
+     "rent": "family",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_other_none_no",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "other",
+     "rent": "none",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_apt_other_none_yes",
+    "input": {
+     "homes": "one",
+     "kind": "apt",
+     "region": "other",
+     "rent": "none",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_metro_other_no",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_metro_other_yes",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "metro",
+     "rent": "other",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_metro_family_no",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "metro",
+     "rent": "family",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_metro_family_yes",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "metro",
+     "rent": "family",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_metro_none_no",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "metro",
+     "rent": "none",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_metro_none_yes",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "metro",
+     "rent": "none",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.8,
+     "ratio2027": 0.7,
+     "amount2026": 24000,
+     "amount2027": 21000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_other_other_no",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "other",
+     "rent": "other",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_other_other_yes",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "other",
+     "rent": "other",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": true,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_other_family_no",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "other",
+     "rent": "family",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_other_family_yes",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "other",
+     "rent": "family",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_other_none_no",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "other",
+     "rent": "none",
+     "lived": "no",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": true,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   },
+   {
+    "id": "matrix_nonapt_other_none_yes",
+    "input": {
+     "homes": "one",
+     "kind": "nonapt",
+     "region": "other",
+     "rent": "none",
+     "lived": "yes",
+     "exception": "none",
+     "grace": "none",
+     "loan": 30000
+    },
+    "expect": {
+     "status": "ratio_down",
+     "c1": false,
+     "c2": false,
+     "c3": false,
+     "all": false,
+     "ratio2026": 0.9,
+     "ratio2027": 0.8,
+     "amount2026": 27000,
+     "amount2027": 24000,
+     "amountDiff": 3000
+    }
+   }
+  ],
+  "net": [
+   {
+    "id": "rent_35500",
+    "input": {
+     "purpose": "rent",
+     "assets": {
+      "realEstate": 0,
+      "deposit": 25000,
+      "presale": 0,
+      "car": 1500,
+      "demandDeposit": 0,
+      "financial": 10000,
+      "other": 0
+     },
+     "debts": {
+      "bankLoan": 1000,
+      "publicLoan": 0,
+      "shopDeposit": 0
+     },
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 36500,
+     "totalDebts": 1000,
+     "netAsset": 35500,
+     "limit2026": 34500,
+     "limit2027": 37400,
+     "pass2026": false,
+     "pass2027": true,
+     "verdict": "only2027",
+     "headroom2026": -1000,
+     "headroom2027": 1900,
+     "warn": false
+    }
+   },
+   {
+    "id": "rent_overdraft_36500",
+    "input": {
+     "purpose": "rent",
+     "assets": {
+      "realEstate": 0,
+      "deposit": 25000,
+      "presale": 0,
+      "car": 1500,
+      "demandDeposit": 0,
+      "financial": 10000,
+      "other": 0
+     },
+     "debts": {
+      "bankLoan": 0,
+      "publicLoan": 0,
+      "shopDeposit": 0
+     },
+     "ignored": {
+      "overdraft": 1000
+     }
+    },
+    "expect": {
+     "totalAssets": 36500,
+     "totalDebts": 0,
+     "netAsset": 36500,
+     "limit2026": 34500,
+     "limit2027": 37400,
+     "pass2026": false,
+     "pass2027": true,
+     "verdict": "only2027",
+     "headroom2026": -2000,
+     "headroom2027": 900,
+     "warn": true
+    }
+   },
+   {
+    "id": "buy_52000",
+    "input": {
+     "purpose": "buy",
+     "assets": {
+      "realEstate": 52000
+     },
+     "debts": {},
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 52000,
+     "totalDebts": 0,
+     "netAsset": 52000,
+     "limit2026": 51100,
+     "limit2027": 53900,
+     "pass2026": false,
+     "pass2027": true,
+     "verdict": "only2027",
+     "headroom2026": -900,
+     "headroom2027": 1900,
+     "warn": false
+    }
+   },
+   {
+    "id": "buy_53900_boundary",
+    "input": {
+     "purpose": "buy",
+     "assets": {
+      "realEstate": 53900
+     },
+     "debts": {},
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 53900,
+     "totalDebts": 0,
+     "netAsset": 53900,
+     "limit2026": 51100,
+     "limit2027": 53900,
+     "pass2026": false,
+     "pass2027": true,
+     "verdict": "only2027",
+     "headroom2026": -2800,
+     "headroom2027": 0,
+     "warn": false
+    }
+   },
+   {
+    "id": "buy_53901",
+    "input": {
+     "purpose": "buy",
+     "assets": {
+      "realEstate": 53901
+     },
+     "debts": {},
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 53901,
+     "totalDebts": 0,
+     "netAsset": 53901,
+     "limit2026": 51100,
+     "limit2027": 53900,
+     "pass2026": false,
+     "pass2027": false,
+     "verdict": "fail",
+     "headroom2026": -2801,
+     "headroom2027": -1,
+     "warn": false
+    }
+   },
+   {
+    "id": "rent_37400_boundary",
+    "input": {
+     "purpose": "rent",
+     "assets": {
+      "deposit": 37400
+     },
+     "debts": {},
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 37400,
+     "totalDebts": 0,
+     "netAsset": 37400,
+     "limit2026": 34500,
+     "limit2027": 37400,
+     "pass2026": false,
+     "pass2027": true,
+     "verdict": "only2027",
+     "headroom2026": -2900,
+     "headroom2027": 0,
+     "warn": false
+    }
+   },
+   {
+    "id": "rent_37401",
+    "input": {
+     "purpose": "rent",
+     "assets": {
+      "deposit": 37401
+     },
+     "debts": {},
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 37401,
+     "totalDebts": 0,
+     "netAsset": 37401,
+     "limit2026": 34500,
+     "limit2027": 37400,
+     "pass2026": false,
+     "pass2027": false,
+     "verdict": "fail",
+     "headroom2026": -2901,
+     "headroom2027": -1,
+     "warn": false
+    }
+   },
+   {
+    "id": "rent_34500_boundary",
+    "input": {
+     "purpose": "rent",
+     "assets": {
+      "deposit": 34500
+     },
+     "debts": {},
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 34500,
+     "totalDebts": 0,
+     "netAsset": 34500,
+     "limit2026": 34500,
+     "limit2027": 37400,
+     "pass2026": true,
+     "pass2027": true,
+     "verdict": "both",
+     "headroom2026": 0,
+     "headroom2027": 2900,
+     "warn": false
+    }
+   },
+   {
+    "id": "negative_net",
+    "input": {
+     "purpose": "rent",
+     "assets": {
+      "deposit": 1000
+     },
+     "debts": {
+      "bankLoan": 5000
+     },
+     "ignored": {}
+    },
+    "expect": {
+     "totalAssets": 1000,
+     "totalDebts": 5000,
+     "netAsset": -4000,
+     "limit2026": 34500,
+     "limit2027": 37400,
+     "pass2026": true,
+     "pass2027": true,
+     "verdict": "both",
+     "headroom2026": 38500,
+     "headroom2027": 41400,
+     "warn": false
+    }
+   },
+   {
+    "id": "mixed_assets",
+    "input": {
+     "purpose": "buy",
+     "assets": {
+      "realEstate": 30000,
+      "deposit": 5000,
+      "presale": 2000,
+      "car": 2000,
+      "demandDeposit": 500,
+      "financial": 3000,
+      "other": 100
+     },
+     "debts": {
+      "bankLoan": 2000,
+      "publicLoan": 300,
+      "shopDeposit": 400
+     },
+     "ignored": {
+      "privateLoan": 777
+     }
+    },
+    "expect": {
+     "totalAssets": 42600,
+     "totalDebts": 2700,
+     "netAsset": 39900,
+     "limit2026": 51100,
+     "limit2027": 53900,
+     "pass2026": true,
+     "pass2027": true,
+     "verdict": "both",
+     "headroom2026": 11200,
+     "headroom2027": 14000,
+     "warn": true
+    }
+   }
+  ],
+  "dsr": [
+   {
+    "id": "guide_example_metro",
+    "input": {
+     "income2024": 4000,
+     "income2025": 4500,
+     "income2026": 6500,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "gt30",
+     "growthRate": 0.4444444444444444,
+     "recognized2026": 6500,
+     "recognized2027": 5000.0,
+     "noticeRecognized": 5000.0,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 32567,
+     "loan2027": 25051,
+     "loanDiff": 7516,
+     "loanNotice": 25051,
+     "monthlyActual": 119.59730566705085,
+     "dsrActual": 28.703353360092205
+    }
+   },
+   {
+    "id": "guide_example_local",
+    "input": {
+     "income2024": 4000,
+     "income2025": 4500,
+     "income2026": 6500,
+     "region": "local",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "gt30",
+     "growthRate": 0.4444444444444444,
+     "recognized2026": 6500,
+     "recognized2027": 5000.0,
+     "noticeRecognized": 5000.0,
+     "noticeDiffers": false,
+     "stressAdd": 0.75,
+     "examRate": 4.75,
+     "loan2026": 41535,
+     "loan2027": 31950,
+     "loanDiff": 9585,
+     "loanNotice": 31950,
+     "monthlyActual": 152.53418690121248,
+     "dsrActual": 36.608204856290996
+    }
+   },
+   {
+    "id": "flat",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 5000,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "le20",
+     "growthRate": 0.0,
+     "recognized2026": 5000,
+     "recognized2027": 5000,
+     "noticeRecognized": 5000,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 25051,
+     "loan2027": 25051,
+     "loanDiff": 0,
+     "loanNotice": 25051,
+     "monthlyActual": 119.59730566705085,
+     "dsrActual": 28.703353360092205
+    }
+   },
+   {
+    "id": "exact_20pct",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 6000,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "le20",
+     "growthRate": 0.2,
+     "recognized2026": 6000,
+     "recognized2027": 6000,
+     "noticeRecognized": 6000,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 30062,
+     "loan2027": 30062,
+     "loanDiff": 0,
+     "loanNotice": 30062,
+     "monthlyActual": 143.52058612282474,
+     "dsrActual": 28.704117224564946
+    }
+   },
+   {
+    "id": "over_20pct",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 6001,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "le30",
+     "growthRate": 0.2002,
+     "recognized2026": 6001,
+     "recognized2027": 5500.5,
+     "noticeRecognized": 5500.5,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 30067,
+     "loan2027": 27559,
+     "loanDiff": 2508,
+     "loanNotice": 27559,
+     "monthlyActual": 131.57088127732442,
+     "dsrActual": 28.703764663719532
+    }
+   },
+   {
+    "id": "exact_30pct",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 6500,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "le30",
+     "growthRate": 0.3,
+     "recognized2026": 6500,
+     "recognized2027": 5750.0,
+     "noticeRecognized": 5750.0,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 32567,
+     "loan2027": 28809,
+     "loanDiff": 3758,
+     "loanNotice": 28809,
+     "monthlyActual": 137.53857247064258,
+     "dsrActual": 28.703702080829757
+    }
+   },
+   {
+    "id": "over_30pct_notice_same",
+    "input": {
+     "income2024": 4000,
+     "income2025": 5000,
+     "income2026": 6501,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "gt30",
+     "growthRate": 0.3002,
+     "recognized2026": 6501,
+     "recognized2027": 5167.0,
+     "noticeRecognized": 5167.0,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 32572,
+     "loan2027": 25888,
+     "loanDiff": 6684,
+     "loanNotice": 25888,
+     "monthlyActual": 123.59327169009667,
+     "dsrActual": 28.703682219492162
+    }
+   },
+   {
+    "id": "over_30pct_notice_smaller",
+    "input": {
+     "income2024": 7000,
+     "income2025": 5000,
+     "income2026": 8000,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "gt30",
+     "growthRate": 0.6,
+     "recognized2026": 8000,
+     "recognized2027": 6666.666666666667,
+     "noticeRecognized": 6500.0,
+     "noticeDiffers": true,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 40082,
+     "loan2027": 33402,
+     "loanDiff": 6680,
+     "loanNotice": 32567,
+     "monthlyActual": 159.46625699137087,
+     "dsrActual": 28.703926258446756
+    }
+   },
+   {
+    "id": "decrease",
+    "input": {
+     "income2024": 6000,
+     "income2025": 6000,
+     "income2026": 5000,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "decrease",
+     "growthRate": -0.16666666666666666,
+     "recognized2026": 5000,
+     "recognized2027": 5000,
+     "noticeRecognized": 5000,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 25051,
+     "loan2027": 25051,
+     "loanDiff": 0,
+     "loanNotice": 25051,
+     "monthlyActual": 119.59730566705085,
+     "dsrActual": 28.703353360092205
+    }
+   },
+   {
+    "id": "with_other_annual",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 5000,
+     "region": "metro",
+     "rate": 4.0,
+     "years": 30,
+     "otherAnnual": 600,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "le20",
+     "growthRate": 0.0,
+     "recognized2026": 5000,
+     "recognized2027": 5000,
+     "noticeRecognized": 5000,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 17536,
+     "loan2027": 17536,
+     "loanDiff": 0,
+     "loanNotice": 17536,
+     "monthlyActual": 83.71954621282198,
+     "dsrActual": 20.092691091077278
+    }
+   },
+   {
+    "id": "limit_30_other_200",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 5000,
+     "region": "local",
+     "rate": 4.5,
+     "years": 20,
+     "otherAnnual": 200,
+     "dsrLimit": 30
+    },
+    "expect": {
+     "valid": true,
+     "rule": "le20",
+     "growthRate": 0.0,
+     "recognized2026": 5000,
+     "recognized2027": 5000,
+     "noticeRecognized": 5000,
+     "noticeDiffers": false,
+     "stressAdd": 0.75,
+     "examRate": 5.25,
+     "loan2026": 16077,
+     "loan2027": 16077,
+     "loanDiff": 0,
+     "loanNotice": 16077,
+     "monthlyActual": 101.7110402148847,
+     "dsrActual": 24.41064965157233
+    }
+   },
+   {
+    "id": "zero_rate",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 5000,
+     "region": "metro",
+     "rate": 0,
+     "years": 10,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "le20",
+     "growthRate": 0.0,
+     "recognized2026": 5000,
+     "recognized2027": 5000,
+     "noticeRecognized": 5000,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 3.0,
+     "loan2026": 17260,
+     "loan2027": 17260,
+     "loanDiff": 0,
+     "loanNotice": 17260,
+     "monthlyActual": 143.83333333333334,
+     "dsrActual": 34.52
+    }
+   },
+   {
+    "id": "invalid_zero_income",
+    "input": {
+     "income2024": 0,
+     "income2025": 0,
+     "income2026": 0,
+     "region": "metro",
+     "rate": 4,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": false
+    }
+   },
+   {
+    "id": "invalid_other_too_big",
+    "input": {
+     "income2024": 5000,
+     "income2025": 5000,
+     "income2026": 5000,
+     "region": "metro",
+     "rate": 4,
+     "years": 30,
+     "otherAnnual": 2500,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": false
+    }
+   },
+   {
+    "id": "no_base_income",
+    "input": {
+     "income2024": 0,
+     "income2025": 0,
+     "income2026": 5000,
+     "region": "metro",
+     "rate": 4,
+     "years": 30,
+     "otherAnnual": 0,
+     "dsrLimit": 40
+    },
+    "expect": {
+     "valid": true,
+     "rule": "nobase",
+     "growthRate": null,
+     "recognized2026": 5000,
+     "recognized2027": 5000,
+     "noticeRecognized": 5000,
+     "noticeDiffers": false,
+     "stressAdd": 3.0,
+     "examRate": 7.0,
+     "loan2026": 25051,
+     "loan2027": 25051,
+     "loanDiff": 0,
+     "loanNotice": 25051,
+     "monthlyActual": 119.59730566705085,
+     "dsrActual": 28.703353360092205
+    }
+   }
+  ],
+  "cheongyak": [
+   {
+    "id": "default_32",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 32,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "under30_zero",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": true,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 0,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 20,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "homeless_0y11m",
+    "input": {
+     "homelessYears": 0,
+     "homelessMonths": 11,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 2,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 22,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "homeless_1y0m",
+    "input": {
+     "homelessYears": 1,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 4,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 24,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "homeless_14y11m",
+    "input": {
+     "homelessYears": 14,
+     "homelessMonths": 11,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 30,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 50,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "homeless_15y",
+    "input": {
+     "homelessYears": 15,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 32,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 52,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "homeless_30y_cap",
+    "input": {
+     "homelessYears": 30,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 32,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 52,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "account_0y5m",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 0,
+     "accountMonths": 5,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 1,
+     "spouseAdd": 0,
+     "accountScore": 1,
+     "total": 23,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "account_0y6m",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 0,
+     "accountMonths": 6,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 2,
+     "spouseAdd": 0,
+     "accountScore": 2,
+     "total": 24,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "account_1y0m",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 1,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 3,
+     "spouseAdd": 0,
+     "accountScore": 3,
+     "total": 25,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "account_14y",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 14,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 16,
+     "spouseAdd": 0,
+     "accountScore": 16,
+     "total": 38,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "account_15y",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 15,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 17,
+     "spouseAdd": 0,
+     "accountScore": 17,
+     "total": 39,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "account_24y_cap",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 24,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 17,
+     "spouseAdd": 0,
+     "accountScore": 17,
+     "total": 39,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "spouse_half_1y",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 1,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 2,
+     "accountScore": 12,
+     "total": 34,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "spouse_half_11m",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 11,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 1,
+     "accountScore": 11,
+     "total": 33,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "spouse_half_2y",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 2,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 3,
+     "accountScore": 13,
+     "total": 35,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "spouse_cap_17",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 15,
+     "accountMonths": 0,
+     "spouseYears": 5,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 17,
+     "spouseAdd": 3,
+     "accountScore": 17,
+     "total": 39,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "no_spouse_no_members",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": []
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": []
+    }
+   },
+   {
+    "id": "dep_5_people",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 4,
+     "depCount": 5,
+     "depScore": 30,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 52,
+     "memberEligible": [
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   },
+   {
+    "id": "dep_6_people",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 5,
+     "depCount": 6,
+     "depScore": 35,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 57,
+     "memberEligible": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   },
+   {
+    "id": "dep_7_people_cap",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 6,
+     "depCount": 7,
+     "depScore": 35,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 57,
+     "memberEligible": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   },
+   {
+    "id": "max_84",
+    "input": {
+     "homelessYears": 15,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": true,
+     "applicantHead": true,
+     "accountYears": 15,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      },
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 32,
+     "eligibleMembers": 5,
+     "depCount": 6,
+     "depScore": 35,
+     "ownScore": 17,
+     "spouseAdd": 0,
+     "accountScore": 17,
+     "total": 84,
+     "memberEligible": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   },
+   {
+    "id": "child_under30_ok",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true,
+       "overseas": false
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 1,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 32,
+     "memberEligible": [
+      true
+     ]
+    }
+   },
+   {
+    "id": "child_under30_overseas_inkorea",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true,
+       "overseas": true,
+       "inKorea": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 1,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 32,
+     "memberEligible": [
+      true
+     ]
+    }
+   },
+   {
+    "id": "child_under30_overseas_notinkorea",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_under30",
+       "listed": true,
+       "cohabit": true,
+       "overseas": true,
+       "inKorea": false
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   },
+   {
+    "id": "child_30plus_1y_not_three",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_30plus",
+       "listed": true,
+       "cohabit": true,
+       "three": false
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   },
+   {
+    "id": "child_30plus_three_ok",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_30plus",
+       "listed": true,
+       "cohabit": true,
+       "three": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 1,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 32,
+     "memberEligible": [
+      true
+     ]
+    }
+   },
+   {
+    "id": "child_30plus_overseas",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_30plus",
+       "listed": true,
+       "cohabit": true,
+       "three": true,
+       "overseas": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   },
+   {
+    "id": "child_30plus_no_cohabit",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "child_30plus",
+       "listed": true,
+       "cohabit": false,
+       "three": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   },
+   {
+    "id": "parent_ok",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "parent",
+       "listed": true,
+       "cohabit": true,
+       "three": true,
+       "ownsHome": false
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 1,
+     "depCount": 1,
+     "depScore": 10,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 32,
+     "memberEligible": [
+      true
+     ]
+    }
+   },
+   {
+    "id": "parent_not_head",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": false,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "parent",
+       "listed": true,
+       "cohabit": true,
+       "three": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   },
+   {
+    "id": "parent_owns_home",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "parent",
+       "listed": true,
+       "cohabit": true,
+       "three": true,
+       "ownsHome": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   },
+   {
+    "id": "parent_overseas",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "parent",
+       "listed": true,
+       "cohabit": true,
+       "three": true,
+       "overseas": true
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   },
+   {
+    "id": "parent_not_three",
+    "input": {
+     "homelessYears": 5,
+     "homelessMonths": 0,
+     "under30Unmarried": false,
+     "spouse": false,
+     "applicantHead": true,
+     "accountYears": 8,
+     "accountMonths": 0,
+     "spouseYears": 0,
+     "spouseMonths": 0,
+     "members": [
+      {
+       "type": "parent",
+       "listed": true,
+       "cohabit": true,
+       "three": false
+      }
+     ]
+    },
+    "expect": {
+     "homelessScore": 12,
+     "eligibleMembers": 0,
+     "depCount": 0,
+     "depScore": 5,
+     "ownScore": 10,
+     "spouseAdd": 0,
+     "accountScore": 10,
+     "total": 27,
+     "memberEligible": [
+      false
+     ]
+    }
+   }
+  ],
+  "tax": [
+   {
+    "id": "max_300_15pct",
+    "input": {
+     "annualPayment": 300,
+     "salary": 5000,
+     "taxRate": 15,
+     "isWorker": true,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true,
+     "counted": 300,
+     "deductible": 120.0,
+     "taxSaved": 18.0
+    }
+   },
+   {
+    "id": "over_400_15pct",
+    "input": {
+     "annualPayment": 400,
+     "salary": 5000,
+     "taxRate": 15,
+     "isWorker": true,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true,
+     "counted": 300,
+     "deductible": 120.0,
+     "taxSaved": 18.0
+    }
+   },
+   {
+    "id": "pay_120_6pct",
+    "input": {
+     "annualPayment": 120,
+     "salary": 4000,
+     "taxRate": 6,
+     "isWorker": true,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true,
+     "counted": 120,
+     "deductible": 48.0,
+     "taxSaved": 2.88
+    }
+   },
+   {
+    "id": "pay_300_24pct",
+    "input": {
+     "annualPayment": 300,
+     "salary": 6000,
+     "taxRate": 24,
+     "isWorker": true,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true,
+     "counted": 300,
+     "deductible": 120.0,
+     "taxSaved": 28.8
+    }
+   },
+   {
+    "id": "pay_300_35pct",
+    "input": {
+     "annualPayment": 300,
+     "salary": 7000,
+     "taxRate": 35,
+     "isWorker": true,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true,
+     "counted": 300,
+     "deductible": 120.0,
+     "taxSaved": 42.0
+    }
+   },
+   {
+    "id": "salary_7001",
+    "input": {
+     "annualPayment": 300,
+     "salary": 7001,
+     "taxRate": 15,
+     "isWorker": true,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": false,
+     "counted": 300,
+     "deductible": 0,
+     "taxSaved": 0.0
+    }
+   },
+   {
+    "id": "not_worker",
+    "input": {
+     "annualPayment": 300,
+     "salary": 5000,
+     "taxRate": 15,
+     "isWorker": false,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": false,
+     "counted": 300,
+     "deductible": 0,
+     "taxSaved": 0.0
+    }
+   },
+   {
+    "id": "not_nohome",
+    "input": {
+     "annualPayment": 300,
+     "salary": 5000,
+     "taxRate": 15,
+     "isWorker": true,
+     "noHome": false
+    },
+    "expect": {
+     "eligible": false,
+     "counted": 300,
+     "deductible": 0,
+     "taxSaved": 0.0
+    }
+   },
+   {
+    "id": "zero_pay",
+    "input": {
+     "annualPayment": 0,
+     "salary": 5000,
+     "taxRate": 15,
+     "isWorker": true,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true,
+     "counted": 0,
+     "deductible": 0.0,
+     "taxSaved": 0.0
+    }
+   }
+  ],
+  "youth": [
+   {
+    "id": "ok_28_4000",
+    "input": {
+     "age": 28,
+     "income": 4000,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true
+    }
+   },
+   {
+    "id": "ok_19",
+    "input": {
+     "age": 19,
+     "income": 7000,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true
+    }
+   },
+   {
+    "id": "ok_34",
+    "input": {
+     "age": 34,
+     "income": 7000,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": true
+    }
+   },
+   {
+    "id": "no_18",
+    "input": {
+     "age": 18,
+     "income": 4000,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": false
+    }
+   },
+   {
+    "id": "no_35",
+    "input": {
+     "age": 35,
+     "income": 4000,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": false
+    }
+   },
+   {
+    "id": "no_income_7001",
+    "input": {
+     "age": 28,
+     "income": 7001,
+     "noHome": true
+    },
+    "expect": {
+     "eligible": false
+    }
+   },
+   {
+    "id": "no_owns_home",
+    "input": {
+     "age": 28,
+     "income": 4000,
+     "noHome": false
+    },
+    "expect": {
+     "eligible": false
+    }
+   }
+  ],
+  "days": [
+   {
+    "id": "asof_to_deadline",
+    "from": "2026-12-27",
+    "to": "2027-09-30",
+    "expect": 277
+   },
+   {
+    "id": "newyear",
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "expect": 1
+   },
+   {
+    "id": "same",
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "expect": 0
+   },
+   {
+    "id": "leap_feb",
+    "from": "2027-02-01",
+    "to": "2027-03-01",
+    "expect": 28
+   }
+  ]
+ }
+}

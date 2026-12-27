@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0F1E33">
+<title>2027 전세대출·청약·DSR 진단 — 무료 계산기 (보증비율·순자산·가점 84점)</title>
+<meta name="description" content="2027년 1월 1일부터 바뀌는 전세대출 규제(비거주 1주택자 제한·보증비율 70/80%)와 주택도시기금 순자산 기준(구입 5.39억·전월세 3.74억), DSR 소득산정 20·30% 룰, 청약 가점 84점·부양가족 실거주 기준을 설치 없이 브라우저에서 무료로 진단해 드립니다.">
+<meta name="keywords" content="2027 전세대출, 비거주 1주택자 전세대출, 전세대출 보증비율 70%, 2027 순자산 기준, 디딤돌 순자산 5.39억, 버팀목 3.74억, DSR 소득산정, 청약 가점 계산기, 부양가족 실거주, 청약저축 소득공제">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://foreverha13-hub.github.io/housing-2027/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="2027 전세대출·청약·DSR 진단">
+<meta property="og:url" content="https://foreverha13-hub.github.io/housing-2027/">
+<meta property="og:title" content="2027 전세대출·청약·DSR 진단 — 무료 계산기">
+<meta property="og:description" content="비거주 1주택자 전세대출 3요건, 보증비율 70/80%, 순자산 5.39억·3.74억, DSR 20·30% 룰, 청약 가점 84점과 부양가족 실거주 기준을 2026-12-27 기준 공식 자료로 진단합니다.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 전세대출·청약·DSR 진단 — 무료 계산기">
+<meta name="twitter:description" content="2027년 바뀌는 전세대출·기금 순자산·DSR·청약 가점을 브라우저에서 무료로 진단해 보세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1E33'/%3E%3Cpath d='M12 31 L32 14 L52 31 V52 H12 Z' fill='%23C9A14A'/%3E%3Crect x='27' y='36' width='10' height='16' fill='%230F1E33'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 전세대출·청약·DSR 진단",
+      "url": "https://foreverha13-hub.github.io/housing-2027/",
+      "description": "2027년 1월 1일 시행 예정 전세대출 규제(비거주 1주택자 3요건·보증비율 70/80%), 주택도시기금 순자산 기준(5.39억·3.74억), DSR 소득산정 20·30% 룰과 한도, 청약 가점 84점·부양가족 실거주 기준을 무료로 진단하는 정적 웹앱. 100% 브라우저 계산.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "웹 브라우저",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["비거주 1주택자 전세대출 3요건 진단과 예외·경과조치 안내", "1주택자 보증비율 70/80% 변화와 보증기관 책임액 계산", "주택도시기금 순자산 2026 vs 2027 기준 통과 여부", "DSR 20·30% 소득산정과 스트레스 DSR 반영 한도 시뮬레이션", "청약 가점 84점 계산과 부양가족 실거주 필터", "청약저축 소득공제 절세 계산", "2027 변경사항·FAQ·가이드 2편"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "2027년 1월 1일부터 비거주 1주택자 전세대출은 왜 제한되나요?", "acceptedAnswer": {"@type": "Answer", "text": "실거주 목적 없이 수도권·규제지역 아파트를 보유하고 임대하면서 세입자 보증금을 주택 매입자금으로 활용한 갭투자형 전세살이를 막기 위해서입니다. ①부부 합산 수도권·규제지역 아파트 1주택 ②타인에게 임대 중(직계존비속 제외) ③본인과 배우자 모두 실거주 이력 없음 — 세 요건을 모두 갖추면 전세대출보증 신규취급과 만기연장이 원칙적으로 제한됩니다. 법적 의무에 따른 실거주 예정, 임대차계약 승계, 보증금 미반환 등 5가지 예외가 있습니다."}},
+        {"@type": "Question", "name": "부부 중 한 명이라도 그 집에 살았던 적이 있으면 제한 대상에서 빠지나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 본인 또는 배우자 중 한 명이라도 해당 주택에 주민등록을 옮겨 거주한 이력이 있으면 세 번째 요건에 해당하지 않아 제한 대상에서 빠집니다. 본인이나 배우자의 직계존비속에게 임대한 경우도 제외됩니다. 다만 이 기준은 금융규제 기준이며 세법의 비거주 기준과는 다릅니다."}},
+        {"@type": "Question", "name": "2026년 12월 31일까지 갱신계약을 맺으면 종전 기준이 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서로 증빙하면 기존 전세 만기가 2027년이어도 종전 규정으로 만기연장 심사를 받을 수 있습니다(은행연합회 실무 Q&A 기준). 계약서 없이 저절로 연장되는 묵시적 갱신은 새 계약이 시작되는 날의 2개월 전을 계약 체결일로 봅니다. 예를 들어 2027년 2월 15일 만기면 체결일이 2026년 12월 16일로 계산됩니다. 최종 판단은 은행·보증기관 심사로 확인하세요."}},
+        {"@type": "Question", "name": "보증비율 70%는 대출 한도가 70%라는 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 보증비율은 대출금 가운데 보증기관이 책임지는 비율입니다. 2027년 1월 1일부터 1주택자는 수도권·규제지역 80%에서 70%로, 그 외 지역 90%에서 80%로 낮아집니다. 3억 원을 빌리면 수도권 1주택자의 보증기관 책임액은 2억 4,000만 원에서 2억 1,000만 원으로 3,000만 원 줄어듭니다. 대출 한도는 보증한도·보증금의 80%·상환능력 등 별도 산식으로 정해집니다."}},
+        {"@type": "Question", "name": "주택도시기금 순자산 5.39억·3.74억 기준은 언제 접수분부터 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년 1월 1일 이후 신규 접수분부터입니다. 계약일이나 대출 실행일이 아니라 접수일이 기준이라, 2026년 12월 31일까지 접수하면 종전 기준(구입 5.11억·전월세 3.45억)으로 심사합니다. 2027년 1월 1일은 신정이고 2~3일은 주말이어서 첫 접수일은 1월 4일 월요일입니다."}},
+        {"@type": "Question", "name": "마이너스통장이나 사적으로 빌린 돈도 순자산에서 부채로 빼나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 금융기관 대출 잔액, 공공기관·공제회 대출, 상가·오피스텔 임대보증금만 차감합니다. 마이너스통장 잔액과 금융기관 밖에서 빌린 사적 차입금은 부채에서 빼지 않습니다. 부동산·자동차는 지방세법 시가표준액, 입출금 통장은 과거 3개월 평균 잔액으로 봅니다."}},
+        {"@type": "Question", "name": "2027년 DSR 소득산정 20·30% 룰은 확정인가요?", "acceptedAnswer": {"@type": "Answer", "text": "금융위원회 8·13 대책은 2027년 1월 1일 시행 예정으로, 소득상승률이 20%를 넘으면 최근 2년 평균, 30%를 넘으면 최근 3년 평균을 쓰도록 정했습니다. 다만 금융감독원이 2026년 12월 11일 사전예고한 시행세칙 개정안은 시행일을 2027년 1월 25일로 잡고 30% 초과 시 2년·3년 평균 중 작은 금액을 쓰도록 바꿨습니다. 의견수렴이 12월 31일까지 진행 중이라 확정 전이며, 은행 심사 시 적용 기준을 확인해야 합니다."}},
+        {"@type": "Question", "name": "30세 이상 자녀를 부양가족으로 넣는 기준이 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 국토교통부령 제1635호에 따라 2026년 11월 24일부터 부양가족 실거주 증빙으로 건강보험자격득실확인서가 추가되고 '같이 거주하는' 요건이 명시됩니다. 이어 2027년 11월 25일부터는 30세 이상 직계비속을 인정하려면 최근 3년 이상 계속 같은 세대별 주민등록표에 등재하고 같이 거주해야 합니다. 최근 3년 내 90일을 초과하여 지속적으로 해외 체류한 직계존비속은 제외되며, 30세 미만 자녀는 공고일 현재 국내 체류 중이면 예외로 인정됩니다."}},
+        {"@type": "Question", "name": "청약 가점 84점은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "무주택 기간(최대 32점) + 부양가족 수(최대 35점) + 청약통장 가입기간(최대 17점)의 합이 84점 만점입니다. 무주택 기간은 만 30세가 되는 날(30세 전 혼인 시 혼인신고일)부터 세고 1년마다 2점, 부양가족은 0명 5점에서 1명마다 5점, 통장 가입기간은 6개월 미만 1점·6개월 이상 1년 미만 2점·1년 이상부터 1년마다 1점씩 오릅니다. 배우자 통장은 가입기간의 50%를 최대 3점까지 합산하며 통장 항목은 17점이 상한입니다."}},
+        {"@type": "Question", "name": "청약저축 소득공제는 2027년에도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 조세특례제한법 일부개정(법률 제22152호, 2026년 12월 22일 공포, 2027년 1월 1일 시행)으로 2028년 12월 31일 일몰 기한이 삭제되어 상시화되었습니다. 총급여 7,000만 원 이하 근로소득자가 과세기간 중 무주택 세대의 세대주 또는 세대주 배우자로서 본인 명의 주택청약종합저축에 납입한 금액(연 300만 원 한도)의 40%, 최대 120만 원을 소득공제 받습니다. 무주택확인서는 다음 연도 2월 말까지 제출합니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">2026-12-27 기준 · 공식 자료 재검증 · 100% 브라우저 계산</p>
+    <h1 class="hero-title">2027 <span>전세대출 · 청약 · DSR</span><br>진단 계산기</h1>
+    <p class="hero-sub">2027년 1월 1일부터 달라지는 전세대출 3요건·보증비율 70/80%, 주택도시기금 순자산 5.39억·3.74억, DSR 소득산정 20·30% 룰, 청약 가점 84점과 부양가족 실거주 기준을 한 번에 진단합니다.</p>
+    <ul class="hero-chips" aria-label="주요 기능">
+      <li>전세대출 3요건</li>
+      <li>보증비율 70/80%</li>
+      <li>순자산 5.39억</li>
+      <li>DSR 20·30% 룰</li>
+      <li>청약 가점 84점</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="진단 메뉴" role="tablist">
+  <div class="wrap tabs-inner">
+    <button type="button" class="tab is-active" id="tab-jeonse" role="tab" aria-selected="true" aria-controls="panel-jeonse" data-tab="jeonse"><span class="tab-num">01</span>전세대출</button>
+    <button type="button" class="tab" id="tab-dsr" role="tab" aria-selected="false" aria-controls="panel-dsr" data-tab="dsr"><span class="tab-num">02</span>기금·DSR</button>
+    <button type="button" class="tab" id="tab-cheongyak" role="tab" aria-selected="false" aria-controls="panel-cheongyak" data-tab="cheongyak"><span class="tab-num">03</span>청약 가점</button>
+    <button type="button" class="tab" id="tab-info" role="tab" aria-selected="false" aria-controls="panel-info" data-tab="info"><span class="tab-num">04</span>변경·FAQ</button>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <!-- ================= TAB 1 : 전세대출 규제 진단 ================= -->
+  <section class="panel is-active" id="panel-jeonse" role="tabpanel" aria-labelledby="tab-jeonse">
+    <div class="card">
+      <h2 class="card-title"><span class="step">1</span>내 경우는 2027년 전세대출 규제 대상일까?</h2>
+      <p class="card-note">부부 합산 기준으로 골라 주세요. 입력한 내용은 서버로 보내지 않고 이 브라우저 안에만 저장돼요.</p>
+      <form id="jeonse-form" novalidate>
+        <div class="field-row two">
+          <label class="field">
+            <span class="field-label">주택 보유 (부부 합산)</span>
+            <select id="j-homes" name="homes">
+              <option value="none">무주택</option>
+              <option value="one" selected>1주택</option>
+              <option value="many">2주택 이상 (다주택)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">1주택일 때 주택 종류</span>
+            <select id="j-kind" name="kind">
+              <option value="apt" selected>아파트</option>
+              <option value="nonapt">비아파트 (빌라·단독·오피스텔 등)</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row two">
+          <label class="field">
+            <span class="field-label">보유 주택 소재 지역</span>
+            <select id="j-region" name="region">
+              <option value="metro" selected>수도권 · 규제지역</option>
+              <option value="other">그 외 지역 (지방 · 비규제)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">보유 주택 임대 상태</span>
+            <select id="j-rent" name="rent">
+              <option value="other" selected>타인에게 임대 중 (전세·월세)</option>
+              <option value="family">본인·배우자 직계존비속에게 임대</option>
+              <option value="none">임대하지 않음 (공실·본인 거주)</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row two">
+          <label class="field">
+            <span class="field-label">보유 주택 실거주 이력</span>
+            <select id="j-lived" name="lived">
+              <option value="no" selected>본인·배우자 모두 살아본 적 없음</option>
+              <option value="yes">본인 또는 배우자 중 한 명이라도 살았음</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">불가피한 예외 사유 <em>(해당 시)</em></span>
+            <select id="j-exception" name="exception">
+              <option value="none" selected>해당 없음</option>
+              <option value="legal">법적 의무에 따라 실거주 예정 (토허구역 매수 등)</option>
+              <option value="succession">세입자 있는 집을 임대차 승계로 매수 (계약 종료 전)</option>
+              <option value="deposit">임대인 보증금 미반환으로 상환 곤란</option>
+              <option value="moveout">임대차 종료로 퇴거 예정, 일정 조정 필요</option>
+              <option value="committee">그 외 불가피한 사유 — 여신심사위원회 인정</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row two">
+          <label class="field">
+            <span class="field-label">2026-12-31까지 경과조치 <em>(해당 시)</em></span>
+            <select id="j-grace" name="grace">
+              <option value="none" selected>해당 없음</option>
+              <option value="renewal">갱신계약을 12-31까지 체결·증빙</option>
+              <option value="new">신규: 12-31까지 계약금 납부·전산 접수 완료</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">전세대출 금액 <em>(만 원)</em></span>
+            <input type="number" id="j-loan" name="loan" inputmode="numeric" min="0" max="200000" step="100" value="30000">
+            <small>기본 3억 원 — 보증기관 책임액 변화 비교용</small>
+          </label>
+        </div>
+        <p class="form-msg" id="jeonse-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="btn-jeonse">전세대출 규제 진단하기</button>
+        <p class="form-fine">주택 종류·지역은 1주택일 때 적용됩니다. 다주택자는 기존부터 전세대출 보증 제한 대상이에요.</p>
+      </form>
+    </div>
+    <div id="jeonse-result" class="result" hidden></div>
+  </section>
+
+  <!-- ================= TAB 2 : 기금대출·DSR 계산기 ================= -->
+  <section class="panel" id="panel-dsr" role="tabpanel" aria-labelledby="tab-dsr">
+    <div class="section-head">
+      <h2 class="section-title">① 주택도시기금 순자산 계산기 — 2026 vs 2027</h2>
+      <p class="section-sub">2027년 1월 1일 신규 접수분부터 구입 5.39억·전월세 3.74억 원 이하. 부부 합산, 1인 가구는 본인만.</p>
+    </div>
+    <div class="card">
+      <form id="net-form" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">대출 구분</span>
+            <select id="n-purpose" name="purpose">
+              <option value="rent" selected>전월세자금 (버팀목·신생아 특례 버팀목 등) — 2027 기준 3억 7,400만 원</option>
+              <option value="buy">구입자금 (디딤돌·신생아 특례·신혼부부 전용) — 2027 기준 5억 3,900만 원</option>
+            </select>
+          </label>
+        </div>
+        <h3 class="card-title" style="font-size:.95rem;margin-top:.3rem">자산 <em style="font-weight:600;color:var(--ink-3);font-size:.76rem">(만 원)</em></h3>
+        <div class="field-row three">
+          <label class="field"><span class="field-label">부동산 시가표준액</span><input type="number" id="n-realestate" inputmode="numeric" min="0" step="100" value="0"></label>
+          <label class="field"><span class="field-label">임차보증금 (전세금)</span><input type="number" id="n-deposit" inputmode="numeric" min="0" step="100" value="25000"></label>
+          <label class="field"><span class="field-label">분양권 납입액</span><input type="number" id="n-presale" inputmode="numeric" min="0" step="100" value="0"></label>
+        </div>
+        <div class="field-row three">
+          <label class="field"><span class="field-label">자동차 시가표준액</span><input type="number" id="n-car" inputmode="numeric" min="0" step="10" value="1500"></label>
+          <label class="field"><span class="field-label">요구불예금 (3개월 평균)</span><input type="number" id="n-demand" inputmode="numeric" min="0" step="10" value="500"></label>
+          <label class="field"><span class="field-label">금융자산 (적금·주식·펀드·연금·보험)</span><input type="number" id="n-financial" inputmode="numeric" min="0" step="10" value="10000"></label>
+        </div>
+        <div class="field-row two">
+          <label class="field"><span class="field-label">기타 자산</span><input type="number" id="n-other" inputmode="numeric" min="0" step="10" value="0"></label>
+        </div>
+        <h3 class="card-title" style="font-size:.95rem;margin-top:.3rem">부채 <em style="font-weight:600;color:var(--ink-3);font-size:.76rem">(만 원)</em></h3>
+        <div class="field-row three">
+          <label class="field"><span class="field-label">금융기관 대출 잔액</span><input type="number" id="n-bankloan" inputmode="numeric" min="0" step="10" value="1000"></label>
+          <label class="field"><span class="field-label">공공기관·공제회 대출</span><input type="number" id="n-publicloan" inputmode="numeric" min="0" step="10" value="0"></label>
+          <label class="field"><span class="field-label">상가·오피스텔 임대보증금</span><input type="number" id="n-shopdeposit" inputmode="numeric" min="0" step="10" value="0"></label>
+        </div>
+        <div class="field-row two">
+          <label class="field"><span class="field-label">마이너스통장 잔액 <em>(빼지 않음)</em></span><input type="number" id="n-overdraft" inputmode="numeric" min="0" step="10" value="0"></label>
+          <label class="field"><span class="field-label">사적 차입금 <em>(빼지 않음)</em></span><input type="number" id="n-privateloan" inputmode="numeric" min="0" step="10" value="0"></label>
+        </div>
+        <p class="form-msg" id="net-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="btn-net">순자산 계산하기</button>
+        <p class="form-fine">요구불예금은 과거 3개월 평균 잔액, 예금·주식·펀드·연금저축은 조회기준일 평가액, 보험은 해약환급금으로 봅니다. 마이너스통장·사적 차입금은 부채에서 빼지 않아요.</p>
+      </form>
+      <div id="net-result" class="result" hidden></div>
+    </div>
+
+    <div class="section-head" style="margin-top:1.2rem">
+      <h2 class="section-title">② DSR 소득산정 20·30% 룰 · 스트레스 DSR 한도</h2>
+      <p class="section-sub">원리금균등 상환 가정 · 은행 DSR 40% · 수도권·규제지역 3.0%p, 지방 0.75%p(2027 상반기 예정) 가산.</p>
+    </div>
+    <div class="card">
+      <form id="dsr-form" novalidate>
+        <div class="field-row three">
+          <label class="field"><span class="field-label">2024년 소득 <em>(만 원)</em></span><input type="number" id="d-inc2024" inputmode="numeric" min="0" step="100" value="5000"></label>
+          <label class="field"><span class="field-label">2025년 소득 <em>(만 원)</em></span><input type="number" id="d-inc2025" inputmode="numeric" min="0" step="100" value="5000"></label>
+          <label class="field"><span class="field-label">2026년 소득 <em>(만 원)</em></span><input type="number" id="d-inc2026" inputmode="numeric" min="0" step="100" value="6500"></label>
+        </div>
+        <div class="field-row three">
+          <label class="field"><span class="field-label">담보 주택 지역</span>
+            <select id="d-region">
+              <option value="metro" selected>수도권 · 규제지역 (3.0%p)</option>
+              <option value="local">지방 · 규제지역 외 (0.75%p)</option>
+            </select>
+          </label>
+          <label class="field"><span class="field-label">대출 금리 <em>(연 %)</em></span><input type="number" id="d-rate" inputmode="decimal" min="0" max="30" step="0.05" value="4.5"></label>
+          <label class="field"><span class="field-label">만기 <em>(년)</em></span><input type="number" id="d-years" inputmode="numeric" min="1" max="50" step="1" value="30"></label>
+        </div>
+        <div class="field-row two">
+          <label class="field"><span class="field-label">기존 연간 원리금 상환액 <em>(만 원)</em></span><input type="number" id="d-other" inputmode="numeric" min="0" step="10" value="0"></label>
+          <label class="field"><span class="field-label">DSR 한도 <em>(%)</em></span><input type="number" id="d-limit" inputmode="numeric" min="10" max="100" step="1" value="40"></label>
+        </div>
+        <p class="form-msg" id="dsr-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="btn-dsr">DSR 한도 계산하기</button>
+        <p class="form-fine">DSR 소득산정 20·30% 룰은 금융위 8·13 대책(2027-01-01 예정)과 금감원 12·11 사전예고안(2027-01-25 예정, 30% 초과 시 2·3년 평균 중 작은 값)이 달라 <b>확정 전</b>입니다. 이 계산기는 8·13 대책 기준으로 계산하고 예고안 값을 함께 보여 드려요. 무주택자 전세대출은 DSR 미적용(1주택자 수도권·규제지역 전세대출은 이자상환분만 반영)입니다.</p>
+      </form>
+      <div id="dsr-result" class="result" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3 : 청약 가점·부양가족 ================= -->
+  <section class="panel" id="panel-cheongyak" role="tabpanel" aria-labelledby="tab-cheongyak">
+    <div class="section-head">
+      <h2 class="section-title">① 청약 가점 84점 계산 · 부양가족 실거주 점검</h2>
+      <p class="section-sub">무주택 32점 + 부양가족 35점 + 청약통장 17점 = 84점. 2027-11-25부터 30세 이상 자녀는 3년 등재·같이 거주·해외 90일 기준이 적용돼요.</p>
+    </div>
+    <div class="card">
+      <form id="cy-form" novalidate>
+        <div class="field-row two">
+          <label class="field">
+            <span class="field-label">무주택 기간 <em>(만 30세 또는 혼인신고일부터)</em></span>
+            <div style="display:flex;gap:.4rem">
+              <input type="number" id="c-hyears" inputmode="numeric" min="0" max="60" step="1" value="5" aria-label="무주택 기간 년">
+              <input type="number" id="c-hmonths" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="무주택 기간 개월">
+            </div>
+            <small>왼쪽: 년 · 오른쪽: 개월(0~11)</small>
+          </label>
+          <label class="field">
+            <span class="field-label">청약통장 가입기간 <em>(본인)</em></span>
+            <div style="display:flex;gap:.4rem">
+              <input type="number" id="c-ayears" inputmode="numeric" min="0" max="60" step="1" value="8" aria-label="청약통장 가입기간 년">
+              <input type="number" id="c-amonths" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="청약통장 가입기간 개월">
+            </div>
+            <small>왼쪽: 년 · 오른쪽: 개월(0~11)</small>
+          </label>
+        </div>
+        <div class="field-row two">
+          <label class="field">
+            <span class="field-label">배우자 청약통장 가입기간 <em>(없으면 0)</em></span>
+            <div style="display:flex;gap:.4rem">
+              <input type="number" id="c-syears" inputmode="numeric" min="0" max="60" step="1" value="0" aria-label="배우자 통장 가입기간 년">
+              <input type="number" id="c-smonths" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="배우자 통장 가입기간 개월">
+            </div>
+            <small>배우자 가입기간의 50% → 최대 3점 합산</small>
+          </label>
+          <div>
+            <label class="check-field"><input type="checkbox" id="c-under30"> 만 30세 미만 미혼 무주택자 (무주택 점수 0점)</label>
+            <label class="check-field"><input type="checkbox" id="c-spouse" checked> 배우자 있음 (부양가족 1명)</label>
+            <label class="check-field"><input type="checkbox" id="c-head" checked> 신청자가 세대주예요 (직계존속 인정에 필요)</label>
+          </div>
+        </div>
+        <h3 class="card-title" style="font-size:.95rem;margin-top:.4rem">함께 사는 가족 (배우자 제외) — 부양가족 인정 점검</h3>
+        <p class="card-note" style="margin-bottom:.5rem">자녀·부모를 추가하고 해당되는 항목을 체크해 주세요. 조건을 모두 만족해야 1명으로 인정돼요.</p>
+        <div id="member-list"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-add-member">+ 가족 추가 (자녀·직계존속)</button>
+        <p class="form-msg" id="cy-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="btn-cheongyak">청약 가점 계산하기</button>
+        <p class="form-fine">부양가족: 같은 세대별 주민등록표 등재 + 같이 거주(30세 이상 자녀·직계존속은 최근 3년 이상 계속 등재), 최근 3년 내 90일 초과 지속 해외체류 제외(30세 미만 자녀는 국내 체류 시 예외), 직계존속·그 배우자 주택 소유 시 제외. 실제 점수는 청약홈 자격 확인으로 정해집니다.</p>
+      </form>
+      <div id="cy-result" class="result" hidden></div>
+    </div>
+
+    <div class="section-head" style="margin-top:1.2rem">
+      <h2 class="section-title">② 청약저축 소득공제 절세 계산 — 2027년 상시화</h2>
+      <p class="section-sub">연 납입 300만 원 한도 × 40% = 최대 120만 원 소득공제 (법률 제22152호, 2026-12-22 공포).</p>
+    </div>
+    <div class="card">
+      <form id="tax-form" novalidate>
+        <div class="field-row three">
+          <label class="field"><span class="field-label">연간 납입액 <em>(만 원)</em></span><input type="number" id="t-payment" inputmode="numeric" min="0" max="1200" step="10" value="300"></label>
+          <label class="field"><span class="field-label">총급여 <em>(만 원)</em></span><input type="number" id="t-salary" inputmode="numeric" min="0" max="30000" step="100" value="5000"></label>
+          <label class="field"><span class="field-label">내 세율 <em>(과세표준 구간)</em></span>
+            <select id="t-rate">
+              <option value="6" selected>6% (과세표준 1,400만 원 이하)</option>
+              <option value="15">15% (1,400만 초과~5,000만 이하)</option>
+              <option value="24">24% (5,000만 초과~8,800만 이하)</option>
+              <option value="35">35% (8,800만 초과~1.5억 이하)</option>
+            </select>
+          </label>
+        </div>
+        <label class="check-field"><input type="checkbox" id="t-worker" checked> 근로소득자예요 (일용근로자 제외)</label>
+        <label class="check-field"><input type="checkbox" id="t-nohome" checked> 과세기간 중 무주택 세대의 세대주 또는 세대주의 배우자예요</label>
+        <p class="form-msg" id="tax-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="btn-tax">절세액 계산하기</button>
+        <div id="tax-result" class="result" hidden></div>
+      </form>
+    </div>
+
+    <div class="section-head" style="margin-top:1.2rem">
+      <h2 class="section-title">③ 옛 청약통장 전환 D-day · 청년주택드림 청약통장</h2>
+      <p class="section-sub">청약저축·예금·부금 → 주택청약종합저축 전환 기한 2027-09-30. 청년주택드림 가입 소득요건은 2026-11-30부터 7,000만 원 이하.</p>
+    </div>
+    <div class="card">
+      <div id="dday-box" class="note-box warn"><b>옛 청약통장 전환 기한 2027-09-30</b> — <span id="dday-text">계산 중…</span></div>
+      <form id="youth-form" novalidate style="margin-top:.8rem">
+        <div class="field-row two">
+          <label class="field"><span class="field-label">만 나이 <em>(병역 이행기간은 최대 6년 차감)</em></span><input type="number" id="y-age" inputmode="numeric" min="15" max="60" step="1" value="28"></label>
+          <label class="field"><span class="field-label">직전 과세기간 연 소득 <em>(만 원)</em></span><input type="number" id="y-income" inputmode="numeric" min="0" max="30000" step="100" value="4000"></label>
+        </div>
+        <label class="check-field"><input type="checkbox" id="y-nohome" checked> 본인 명의 주택이 없어요 (무주택)</label>
+        <p class="form-msg" id="youth-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-navy btn-big" id="btn-youth">청년주택드림 가입·전환 가능 여부 보기</button>
+        <div id="youth-result" class="result" hidden></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4 : 변경사항·FAQ + 자료실 ================= -->
+  <section class="panel" id="panel-info" role="tabpanel" aria-labelledby="tab-info">
+    <div class="section-head">
+      <h2 class="section-title">2027년 1월 1일부터 바뀌는 것 — 시행일별 변경표</h2>
+      <p class="section-sub">2026-12-27 기준 공개 자료 확인. 확정과 예정을 배지로 구분했어요.</p>
+    </div>
+    <div class="card">
+      <div class="badge-legend" aria-label="상태 배지 설명">
+        <span class="badge b-confirmed">확정</span>
+        <span class="badge b-budget">예산 확정·법안 통과 전</span>
+        <span class="badge b-bill">국회 통과·공포 전</span>
+        <span class="badge b-pending">예정·고시 전</span>
+      </div>
+      <div class="change-list">
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2027-01-01</span><span class="badge b-confirmed">확정</span></div>
+          <h3>비거주 1주택자 전세대출 보증 제한</h3>
+          <p>부부 합산 수도권·규제지역 아파트 1주택 + 타인 임대(직계존비속 제외) + 본인·배우자 모두 실거주 이력 없음 → 신규·만기연장 원칙 제한. 예외 5가지, 12-31 경과조치.</p>
+          <p class="change-diff"><span class="old">제한 없음</span> → <span class="new">3요건 모두 해당 시 제한</span></p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2027-01-01</span><span class="badge b-confirmed">확정</span></div>
+          <h3>1주택자 전세대출 보증비율 축소</h3>
+          <p>수도권·규제지역 80→70%, 그 외 지역 90→80%. 무주택자는 80/90% 유지. 기존 대출 만기연장 적용 여부는 미확정.</p>
+          <p class="change-diff"><span class="old">80% / 90%</span> → <span class="new">70% / 80%</span> (1주택자)</p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2027-01-01 접수분</span><span class="badge b-confirmed">확정</span></div>
+          <h3>주택도시기금 순자산 기준 상향</h3>
+          <p>구입자금(디딤돌·신생아 특례·신혼) 5억 1,100만→5억 3,900만 원, 전월세자금(버팀목 등) 3억 4,500만→3억 7,400만 원. 계약일이 아닌 접수일 기준.</p>
+          <p class="change-diff"><span class="old">5.11억 / 3.45억</span> → <span class="new">5.39억 / 3.74억</span></p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2027-01-01 예정</span><span class="badge b-pending">예정·고시 전</span></div>
+          <h3>DSR 소득산정 합리화 — 20·30% 룰</h3>
+          <p>상승률 20% 초과 → 최근 2년 평균, 30% 초과 → 최근 3년 평균, 감소 → 최근 1년. 금감원 12-11 사전예고안은 시행일 2027-01-25, 30% 초과 시 2·3년 평균 중 작은 값(의견수렴 12-31).</p>
+          <p class="change-diff"><span class="old">최근 1년 소득</span> → <span class="new">20%↑ 2년 · 30%↑ 3년 평균</span></p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2027-01-01~06-30 예정</span><span class="badge b-pending">예정·고시 전</span></div>
+          <h3>스트레스 DSR 2027년 상반기</h3>
+          <p>수도권·규제지역 주담대 3단계 3.0%p 유지, 지방 주담대 2단계 0.75%p(1.5%×50%) 6개월 연장 예정(금융위 공고 제2026-848호, 의견수렴 12-28). 2027 상반기 스트레스 금리 값은 12월 말 은행연합회 고시 예정.</p>
+          <p class="change-diff"><span class="old">지방 2단계 12-31 종료 예정</span> → <span class="new">2027-06-30까지 연장 예정</span></p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2026-11-24 · 2027-11-25</span><span class="badge b-confirmed">확정</span></div>
+          <h3>청약 부양가족 실거주 기준 강화</h3>
+          <p>2026-11-24부터 건강보험자격득실확인서 추가 제출·"같이 거주" 명시. 2027-11-25부터 30세 이상 직계비속은 최근 3년 이상 계속 등재·같이 거주, 최근 3년 내 90일 초과 지속 해외체류 제외(30세 미만 국내 체류 시 예외).</p>
+          <p class="change-diff"><span class="old">30세 이상 자녀 1년 등재</span> → <span class="new">3년 등재 + 해외 90일 필터</span></p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2027-01-01</span><span class="badge b-confirmed">확정</span></div>
+          <h3>청약저축 소득공제 일몰 삭제(상시화)</h3>
+          <p>조세특례제한법 제87조제2항(법률 제22152호, 2026-12-22 공포)의 2028-12-31 기한 삭제. 연 300만 원의 40%, 최대 120만 원 유지. 세대주 또는 세대주의 배우자.</p>
+          <p class="change-diff"><span class="old">2028-12-31 일몰</span> → <span class="new">기한 없음</span></p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2026-11-30</span><span class="badge b-confirmed">확정</span></div>
+          <h3>청년주택드림 청약통장 소득요건 완화</h3>
+          <p>국토교통부고시 제2026-668호. 가입 소득 5,000만→7,000만 원 이하. 만 19~34세(병역 최대 6년 차감), 무주택, 월 2~100만 원, 최대 연 4.5% 금리. 가입 기한 2028-12-31.</p>
+          <p class="change-diff"><span class="old">연 소득 5,000만 원</span> → <span class="new">7,000만 원 이하</span></p>
+        </article>
+        <article class="change-item">
+          <div class="change-top"><span class="change-date">2027-09-30</span><span class="badge b-confirmed">확정</span></div>
+          <h3>옛 청약통장 전환 기한</h3>
+          <p>청약저축·청약예금·청약부금 → 주택청약종합저축. 2026-09-30에서 1년 연장. 종전 가입기간 2년 이상이면 전환 즉시 최고금리 연 3.1%.</p>
+          <p class="change-diff"><span class="old">2026-09-30</span> → <span class="new">2027-09-30</span></p>
+        </article>
+      </div>
+    </div>
+
+    <div class="card" aria-labelledby="faq-title">
+      <h2 class="card-title" id="faq-title">자주 묻는 질문</h2>
+      <div id="faq-list">
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">2027년 1월 1일부터 비거주 1주택자 전세대출은 왜 제한되나요?</button><div class="faq-a" hidden><p>실거주 목적 없이 수도권·규제지역 아파트를 보유하고 임대하면서 세입자 보증금을 주택 매입자금으로 활용한 갭투자형 전세살이를 막기 위해서입니다. ①부부 합산 수도권·규제지역 아파트 1주택 ②타인에게 임대 중(직계존비속 제외) ③본인과 배우자 모두 실거주 이력 없음 — 세 요건을 모두 갖추면 전세대출보증 신규취급과 만기연장이 원칙적으로 제한됩니다. 법적 의무에 따른 실거주 예정, 임대차계약 승계, 보증금 미반환 등 5가지 예외가 있습니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">부부 중 한 명이라도 그 집에 살았던 적이 있으면 제한 대상에서 빠지나요?</button><div class="faq-a" hidden><p>네. 본인 또는 배우자 중 한 명이라도 해당 주택에 주민등록을 옮겨 거주한 이력이 있으면 세 번째 요건에 해당하지 않아 제한 대상에서 빠집니다. 본인이나 배우자의 직계존비속에게 임대한 경우도 제외됩니다. 다만 이 기준은 금융규제 기준이며 세법의 비거주 기준과는 다릅니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">2026년 12월 31일까지 갱신계약을 맺으면 종전 기준이 적용되나요?</button><div class="faq-a" hidden><p>계약서로 증빙하면 기존 전세 만기가 2027년이어도 종전 규정으로 만기연장 심사를 받을 수 있습니다(은행연합회 실무 Q&amp;A 기준). 계약서 없이 저절로 연장되는 묵시적 갱신은 새 계약이 시작되는 날의 2개월 전을 계약 체결일로 봅니다. 예를 들어 2027년 2월 15일 만기면 체결일이 2026년 12월 16일로 계산됩니다. 최종 판단은 은행·보증기관 심사로 확인하세요.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">보증비율 70%는 대출 한도가 70%라는 뜻인가요?</button><div class="faq-a" hidden><p>아니요. 보증비율은 대출금 가운데 보증기관이 책임지는 비율입니다. 2027년 1월 1일부터 1주택자는 수도권·규제지역 80%에서 70%로, 그 외 지역 90%에서 80%로 낮아집니다. 3억 원을 빌리면 수도권 1주택자의 보증기관 책임액은 2억 4,000만 원에서 2억 1,000만 원으로 3,000만 원 줄어듭니다. 대출 한도는 보증한도·보증금의 80%·상환능력 등 별도 산식으로 정해집니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">주택도시기금 순자산 5.39억·3.74억 기준은 언제 접수분부터 적용되나요?</button><div class="faq-a" hidden><p>2027년 1월 1일 이후 신규 접수분부터입니다. 계약일이나 대출 실행일이 아니라 접수일이 기준이라, 2026년 12월 31일까지 접수하면 종전 기준(구입 5.11억·전월세 3.45억)으로 심사합니다. 2027년 1월 1일은 신정이고 2~3일은 주말이어서 첫 접수일은 1월 4일 월요일입니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">마이너스통장이나 사적으로 빌린 돈도 순자산에서 부채로 빼나요?</button><div class="faq-a" hidden><p>아니요. 금융기관 대출 잔액, 공공기관·공제회 대출, 상가·오피스텔 임대보증금만 차감합니다. 마이너스통장 잔액과 금융기관 밖에서 빌린 사적 차입금은 부채에서 빼지 않습니다. 부동산·자동차는 지방세법 시가표준액, 입출금 통장은 과거 3개월 평균 잔액으로 봅니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">2027년 DSR 소득산정 20·30% 룰은 확정인가요?</button><div class="faq-a" hidden><p>금융위원회 8·13 대책은 2027년 1월 1일 시행 예정으로, 소득상승률이 20%를 넘으면 최근 2년 평균, 30%를 넘으면 최근 3년 평균을 쓰도록 정했습니다. 다만 금융감독원이 2026년 12월 11일 사전예고한 시행세칙 개정안은 시행일을 2027년 1월 25일로 잡고 30% 초과 시 2년·3년 평균 중 작은 금액을 쓰도록 바꿨습니다. 의견수렴이 12월 31일까지 진행 중이라 확정 전이며, 은행 심사 시 적용 기준을 확인해야 합니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">30세 이상 자녀를 부양가족으로 넣는 기준이 바뀌나요?</button><div class="faq-a" hidden><p>네. 국토교통부령 제1635호에 따라 2026년 11월 24일부터 부양가족 실거주 증빙으로 건강보험자격득실확인서가 추가되고 '같이 거주하는' 요건이 명시됩니다. 이어 2027년 11월 25일부터는 30세 이상 직계비속을 인정하려면 최근 3년 이상 계속 같은 세대별 주민등록표에 등재하고 같이 거주해야 합니다. 최근 3년 내 90일을 초과하여 지속적으로 해외 체류한 직계존비속은 제외되며, 30세 미만 자녀는 공고일 현재 국내 체류 중이면 예외로 인정됩니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">청약 가점 84점은 어떻게 계산하나요?</button><div class="faq-a" hidden><p>무주택 기간(최대 32점) + 부양가족 수(최대 35점) + 청약통장 가입기간(최대 17점)의 합이 84점 만점입니다. 무주택 기간은 만 30세가 되는 날(30세 전 혼인 시 혼인신고일)부터 세고 1년마다 2점, 부양가족은 0명 5점에서 1명마다 5점, 통장 가입기간은 6개월 미만 1점·6개월 이상 1년 미만 2점·1년 이상부터 1년마다 1점씩 오릅니다. 배우자 통장은 가입기간의 50%를 최대 3점까지 합산하며 통장 항목은 17점이 상한입니다.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">청약저축 소득공제는 2027년에도 받을 수 있나요?</button><div class="faq-a" hidden><p>네. 조세특례제한법 일부개정(법률 제22152호, 2026년 12월 22일 공포, 2027년 1월 1일 시행)으로 2028년 12월 31일 일몰 기한이 삭제되어 상시화되었습니다. 총급여 7,000만 원 이하 근로소득자가 과세기간 중 무주택 세대의 세대주 또는 세대주 배우자로서 본인 명의 주택청약종합저축에 납입한 금액(연 300만 원 한도)의 40%, 최대 120만 원을 소득공제 받습니다. 무주택확인서는 다음 연도 2월 말까지 제출합니다.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">자세히 읽는 가이드 글 2편</h2>
+      <div class="guide-grid">
+        <a class="guide-link" href="guides/2027-jeonse-loan-changes.html">
+          <span class="guide-ico">전세</span>
+          <span><b>2027년 1월 1일 전세대출 규제 총정리 — 3요건·보증비율·순자산</b><small>비거주 1주택자 제한, 예외 5, 12-31 경과조치, 보증비율 70/80%, 순자산 5.39억·3.74억</small></span>
+        </a>
+        <a class="guide-link" href="guides/2027-dsr-cheongyak-guide.html">
+          <span class="guide-ico">DSR</span>
+          <span><b>2027 DSR 소득산정 20·30% 룰과 청약 가점·부양가족 기준</b><small>DSR 인정소득 계산 예시, 스트레스 DSR, 청약 가점 84점, 30세 이상 자녀 3년·해외 90일 필터, 청약저축 소득공제</small></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="kit-card" id="kit9-card">
+      <p class="kit-eyebrow">9호 디지털 상품 · 출시 예정</p>
+      <h2 class="kit-title">2027 전세대출 청약 DSR 실전 엑셀 키트</h2>
+      <p class="kit-desc">이 웹앱의 계산을 그대로 담은 자동 계산 엑셀 6시트 + A4 가이드북 PDF 32쪽 + 체크리스트 2종.</p>
+      <ul class="kit-list">
+        <li>가이드북 PDF (A4 32쪽 내외 · 무료 웹앱 QR)</li>
+        <li>실전 자동 계산 엑셀 6시트 (대시보드 · 전세대출 진단 · 순자산 · DSR · 청약 가점 · 자금·부대비용)</li>
+        <li>체크리스트 2종 (은행 방문·대출 신청 서류 / 청약 당첨 후 제출·부양가족 검증)</li>
+      </ul>
+      <div class="kit-price-row">
+        <span class="kit-price">24,000원 <small>(VAT 포함)</small></span>
+        <span class="kit-cta" aria-disabled="true">래피드 판매 링크 준비 중</span>
+      </div>
+      <p class="kit-note">출시 후 이 카드에 판매 링크가 연결됩니다. 지금은 아래 무료 웹앱을 먼저 이용해 보세요.</p>
+    </div>
+
+    <div class="card" style="margin-top:.95rem">
+      <h2 class="card-title">함께 써 보면 좋은 무료 웹앱</h2>
+      <div class="related-grid three">
+        <a class="related-item" href="https://foreverha13-hub.github.io/salary-tax-calc/">
+          <span class="related-ico" aria-hidden="true">₩</span>
+          <span><b>연말정산·2027 실수령액 계산기</b><small>월급 실수령액·연말정산 환급·카드 황금비율</small></span>
+        </a>
+        <a class="related-item" href="https://foreverha13-hub.github.io/baby-benefit-2027/">
+          <span class="related-ico" aria-hidden="true">👶</span>
+          <span><b>2027 출산·육아 지원금 계산기</b><small>아이맞이지원금·아동기본수당·월별 입금 달력</small></span>
+        </a>
+        <a class="related-item" href="https://foreverha13-hub.github.io/business-plan-psst/">
+          <span class="related-ico" aria-hidden="true">📄</span>
+          <span><b>2027 PSST 사업계획서 작성기</b><small>질문형 초안·자금·BEP 계산·A4 PDF 인쇄</small></span>
+        </a>
+        <a class="related-item" href="https://foreverha13-hub.github.io/seasonal-table/">
+          <span class="related-ico" aria-hidden="true">🍽</span>
+          <span><b>건강 제철 밥상</b><small>월별 제철 재료와 레시피·장보기</small></span>
+        </a>
+        <a class="related-item" href="https://foreverha13-hub.github.io/fortune-2027/">
+          <span class="related-ico" aria-hidden="true">🔮</span>
+          <span><b>2027 정미년 신년운세·사주 오행</b><small>12띠 운세·오행 분포·월별 흐름·타로</small></span>
+        </a>
+        <a class="related-item" href="https://foreverha13-hub.github.io/pokemon-card-price-Public-/">
+          <span class="related-ico" aria-hidden="true">🃏</span>
+          <span><b>포켓몬 카드 시세 도감</b><small>카드 시세·도감·수집 체크</small></span>
+        </a>
+      </div>
+      <p class="related-disclaimer">위 링크는 모두 운영자(정윤수)가 직접 만든 무료 웹앱입니다.</p>
+      <!-- ADSENSE-SLOT: 방문자가 늘면 이 위치에 Google AdSense 반응형 광고 단위를 넣습니다 (가짜 링크·가짜 광고 없음). -->
+      <!-- COUPANG-SLOT: 쿠팡 파트너스(AF6274004) 상품 링크는 별도 브라우저 작업에서 대가성 문구와 함께 추가합니다. -->
+    </div>
+  </section>
+
+  <section class="disclaimer" id="disclaimer" aria-label="면책 안내">
+    <p><b>면책 안내</b> — 이 도구는 2026-12-27 기준 공개된 공식 자료(금융위원회·국토교통부·주택도시기금·법제처·국토교통부령 제1635호·법률 제22152호 등)를 바탕으로 한 <b>참고용 시뮬레이터</b>입니다. 최종 대출 가능 여부·한도·금리·청약 자격은 은행·보증기관(HF·HUG·SGI서울보증)·청약홈의 공식 심사로 확인해야 합니다. 예정·고시 전 항목은 시행 전 변경될 수 있고, 입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 계산·저장됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">2027 전세대출·청약·DSR 진단 — 무료 계산기</p>
+    <p class="footer-meta">만든 사람 정윤수 · 기준일 2026-12-27 · 외부 API·CDN 없이 브라우저에서만 계산 · © 정윤수</p>
+  </div>
+</footer>
+</body>
+</html>

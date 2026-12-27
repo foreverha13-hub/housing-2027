@@ -1,0 +1,18 @@
+{
+ "checks_total": 117,
+ "checks_passed": 117,
+ "failed": [],
+ "engine": {
+  "jeonse": "42/42",
+  "net": "10/10",
+  "dsr": "15/15",
+  "cheongyak": "34/34",
+  "tax": "9/9",
+  "youth": "7/7",
+  "days": "4/4"
+ },
+ "console_errors": [],
+ "pageerrors": [],
+ "external": [],
+ "all_ok": true
+}
