@@ -8,7 +8,7 @@ Playwright(Chromium) E2E 검증 — 2027 전세대출·청약·DSR 진단 (housi
    - 4탭 전환·폼·진단 결과(제한/예외/경과조치/보증비율/책임액/체크리스트)
    - 순자산 2026 vs 2027 판정·마이너스통장 주의 / DSR 20·30% 룰·스트레스·예고안
    - 청약 가점 84점 경계·부양가족 필터·소득공제·청년주택드림·D-day
-   - 변경표 배지·FAQ 아코디언·가이드 2편·9호 키트 카드·크로스링크 6종·면책
+   - 변경표 배지·FAQ 아코디언·가이드 2편·9호 키트 카드(래피드 링크)·크로스링크 6종·면책·GSC 메타
    - localStorage 저장·새로고침 유지
 3) 데스크톱(1280×800) · SEO 메타·JSON-LD·robots/sitemap/.nojekyll · 금지 문구 0
 4) 콘솔 오류 0 · pageerror 0 · 외부 네트워크 요청 0 · 가로 넘침 0
@@ -43,6 +43,9 @@ CROSS = [
     "https://foreverha13-hub.github.io/pokemon-card-price-Public-/",
 ]
 GUIDES = ["guides/2027-jeonse-loan-changes.html", "guides/2027-dsr-cheongyak-guide.html"]
+LATPEED = "https://www.latpeed.com/products/R5A-t"
+GSC_META = "mv__CUnzqFUcFL1ciuEWTpu5w4YwCf8nHWPSEFSsvF4"
+GSC_FILE = "google275d23a89fcadc84.html"
 FORBIDDEN = ["무조건", "100% 확정", "100% 지급", "반드시 지급", "보장합니다", "확정 보장", "확실히 받", "무조건 받"]
 
 results = []
@@ -108,6 +111,8 @@ def main():
     check("index meta description", 'name="description"' in idx and "5.39억" in idx, "")
     check("index robots index,follow", '<meta name="robots" content="index,follow">' in idx, "")
     check("index canonical", '<link rel="canonical" href="https://foreverha13-hub.github.io/housing-2027/">' in idx, "")
+    check("index google-site-verification 메타", ('<meta name="google-site-verification" content="%s">' % GSC_META) in idx, "")
+    check("GSC 확인 파일 " + GSC_FILE, os.path.exists(os.path.join(BASE, GSC_FILE)) and ("google-site-verification: " + GSC_FILE) in open(os.path.join(BASE, GSC_FILE), encoding="utf-8").read(), "")
     check("index OG/Twitter", all(k in idx for k in ['property="og:title"', 'property="og:description"', 'property="og:url"', 'name="twitter:card"']), "")
     ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', idx, re.S)
     ld = json.loads(ld_blocks[0]) if ld_blocks else {}
@@ -459,8 +464,8 @@ def main():
         glinks = page.locator(".guide-link").evaluate_all("els => els.map(e => e.getAttribute('href'))")
         check("가이드 글 링크 2편", glinks == GUIDES, glinks)
         kit_txt = page.inner_text("#kit9-card")
-        check("9호 키트 카드: 출시 예정 · 24,000원 · 제목", all(k in kit_txt for k in ["출시 예정", "24,000원", "2027 전세대출 청약 DSR 실전 엑셀 키트"]), kit_txt[:80])
-        check("9호 키트 카드 링크 없음(준비 중)", page.locator("#kit9-card a").count() == 0, page.locator("#kit9-card a").count())
+        check("9호 키트 카드: 판매 중 · 24,000원 · 제목 · 지금 바로 받기", all(k in kit_txt for k in ["판매 중", "24,000원", "2027 전세대출 청약 DSR 실전 엑셀 키트", "지금 바로 받기"]) and "출시 예정" not in kit_txt, kit_txt[:100])
+        check("9호 키트 카드 래피드 링크(R5A-t · 새 창 · noopener)", page.locator("#kit9-card a").count() == 1 and page.get_attribute("#kit9-card a", "href") == LATPEED and page.get_attribute("#kit9-card a", "target") == "_blank" and "noopener" in (page.get_attribute("#kit9-card a", "rel") or ""), page.locator("#kit9-card a").count())
         hrefs = page.locator(".related-item").evaluate_all("els => els.map(e => e.getAttribute('href'))")
         check("무료 웹앱 크로스링크 6종", hrefs == CROSS, hrefs)
         check("면책 문구 표시", page.locator("#disclaimer").is_visible() and "참고용 시뮬레이터" in page.inner_text("#disclaimer") and "은행·보증기관" in page.inner_text("#disclaimer"), "")
