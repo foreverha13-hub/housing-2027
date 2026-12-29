@@ -51,6 +51,7 @@ PYTHONPATH=/workspace/.pylib python3 tests/e2e_verify.py
 ## 수익화 자리
 
 - `#kit9-card` — **9호 디지털 상품** 「2027 전세대출 청약 DSR 실전 엑셀 키트」(24,000원). 래피드 **`https://www.latpeed.com/products/R5A-t`** 로 연결(2026-12-27 공개 판매). 크몽 `#1001218`은 승인 대기 중(승인 시 병행 링크 추가).
+- `#excel-custom` — **크몽 맞춤 제작 1호** 「엑셀·구글시트 자동화 대시보드 수식 매크로 제작」(`https://kmong.com/gig/984032`, 첫 주문 29,000원~ · 2026-12-29 승인). 9호 키트 카드 아래 공통 추천 1줄.
 - `<!-- ADSENSE-SLOT -->` · `<!-- COUPANG-SLOT (AF6274004) -->` 주석 자리만 있음 — 가짜 링크·가짜 광고 없음. 쿠팡 링크는 추후 브라우저 작업에서 대가성 문구와 함께 추가.
 - 무료 웹앱 6종 크로스링크: `salary-tax-calc`, `baby-benefit-2027`, `business-plan-psst`, `seasonal-table`, `fortune-2027`, `pokemon-card-price-Public-`.
 - 면책 문구(`#disclaimer`) 항상 표시: 참고용 시뮬레이터이며 최종 대출 가능 여부·한도·금리·청약 자격은 은행·보증기관(HF·HUG·SGI서울보증)·청약홈 공식 심사로 확인.

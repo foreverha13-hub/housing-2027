@@ -44,6 +44,7 @@ CROSS = [
 ]
 GUIDES = ["guides/2027-jeonse-loan-changes.html", "guides/2027-dsr-cheongyak-guide.html"]
 LATPEED = "https://www.latpeed.com/products/R5A-t"
+KMONG_CUSTOM = "https://kmong.com/gig/984032"
 GSC_META = "mv__CUnzqFUcFL1ciuEWTpu5w4YwCf8nHWPSEFSsvF4"
 GSC_FILE = "google275d23a89fcadc84.html"
 FORBIDDEN = ["무조건", "100% 확정", "100% 지급", "반드시 지급", "보장합니다", "확정 보장", "확실히 받", "무조건 받"]
@@ -466,6 +467,11 @@ def main():
         kit_txt = page.inner_text("#kit9-card")
         check("9호 키트 카드: 판매 중 · 24,000원 · 제목 · 지금 바로 받기", all(k in kit_txt for k in ["판매 중", "24,000원", "2027 전세대출 청약 DSR 실전 엑셀 키트", "지금 바로 받기"]) and "출시 예정" not in kit_txt, kit_txt[:100])
         check("9호 키트 카드 래피드 링크(R5A-t · 새 창 · noopener)", page.locator("#kit9-card a").count() == 1 and page.get_attribute("#kit9-card a", "href") == LATPEED and page.get_attribute("#kit9-card a", "target") == "_blank" and "noopener" in (page.get_attribute("#kit9-card a", "rel") or ""), page.locator("#kit9-card a").count())
+        check("엑셀 맞춤 제작 크몽 링크(#984032 · 첫 주문 29,000원~ · 새 창 · noopener)",
+              page.locator("#excel-custom").count() == 1 and page.get_attribute("#excel-custom", "href") == KMONG_CUSTOM
+              and page.get_attribute("#excel-custom", "target") == "_blank" and "noopener" in (page.get_attribute("#excel-custom", "rel") or "")
+              and "29,000원" in page.inner_text("#excel-custom"),
+              page.inner_text("#excel-custom")[:120] if page.locator("#excel-custom").count() else "missing")
         hrefs = page.locator(".related-item").evaluate_all("els => els.map(e => e.getAttribute('href'))")
         check("무료 웹앱 크로스링크 6종", hrefs == CROSS, hrefs)
         check("면책 문구 표시", page.locator("#disclaimer").is_visible() and "참고용 시뮬레이터" in page.inner_text("#disclaimer") and "은행·보증기관" in page.inner_text("#disclaimer"), "")

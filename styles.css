@@ -293,6 +293,12 @@ table.data td.delta { color: var(--red); font-weight: 800; }
 .kit-cta:hover { filter: brightness(1.06); }
 .kit-note { margin: .55rem 0 0; font-size: .74rem; color: #A9BACD; }
 
+.custom-excel { display: flex; gap: .65rem; align-items: center; text-decoration: none; padding: .65rem .75rem; margin-top: .95rem; border: 1px solid #FFD0C2; border-radius: 14px; background: #FFF7F4; }
+.custom-excel:hover { border-color: #FF5A36; background: #FFF1EC; }
+.custom-excel-ico { flex: 0 0 auto; width: 2.2rem; height: 2.2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: #FF5A36; color: #fff; font-weight: 900; font-size: .95rem; }
+.custom-excel b { display: block; font-size: .88rem; color: var(--navy-900); }
+.custom-excel small { display: block; font-size: .74rem; color: var(--ink-2); }
+
 .related-grid { display: grid; gap: .5rem; }
 .related-item { display: flex; gap: .65rem; align-items: center; text-decoration: none; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 14px; background: #FBFCFE; }
 .related-item:hover { border-color: var(--emerald-line); background: var(--emerald-soft); }
