@@ -26,6 +26,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "https://foreverha13-hub.github.io/housing-2027/"
 LATPEED = "https://www.latpeed.com/products/R5A-t"
 KMONG_CUSTOM = "https://kmong.com/gig/984032"
+KMONG_KIT9 = "https://kmong.com/gig/1001218"
 GSC_META = "mv__CUnzqFUcFL1ciuEWTpu5w4YwCf8nHWPSEFSsvF4"
 GSC_FILE = "google275d23a89fcadc84.html"
 DISCLAIMER = "참고용 시뮬레이터"
@@ -85,6 +86,7 @@ def main():
         check("라이브 HTML: GSC 소유확인 메타", ('name="google-site-verification" content="%s"' % GSC_META) in html, "")
         check("라이브 HTML: canonical URL", '<link rel="canonical" href="%s">' % LIVE in html, "")
         check("라이브 HTML: #kit9-card 래피드 R5A-t 링크", ('href="%s"' % LATPEED) in html, "")
+        check("라이브 HTML: #kit9-card 크몽 병행 #1001218 링크", ('href="%s"' % KMONG_KIT9) in html, "")
         check("라이브 HTML: 엑셀 맞춤 제작 크몽 #984032 링크", ('href="%s"' % KMONG_CUSTOM) in html, "")
         check("라이브 HTML: 면책 문구", DISCLAIMER in html, "")
     except Exception as e:  # noqa
@@ -152,6 +154,8 @@ def main():
         href = page.get_attribute("#kit9-card a", "href")
         check("라이브 모바일: #kit9-card 링크 클릭 대상 = R5A-t", href == LATPEED, href)
         check("라이브 모바일: #kit9-card 링크 target=_blank · rel noopener", page.get_attribute("#kit9-card a", "target") == "_blank" and "noopener" in (page.get_attribute("#kit9-card a", "rel") or ""), "")
+        km9 = page.locator('#kit9-card a[href="%s"]' % KMONG_KIT9)
+        check("라이브 모바일: #kit9-card 크몽 병행 버튼(#1001218 · 24,000원 · 새 창)", km9.count() == 1 and "24,000원" in kit and "크몽에서도 받기" in kit and km9.get_attribute("target") == "_blank" and "noopener" in (km9.get_attribute("rel") or ""), km9.count())
         check("라이브 모바일: 엑셀 맞춤 제작 크몽 #984032 · 첫 주문 29,000원~ · 새 창",
               page.locator("#excel-custom").count() == 1 and page.get_attribute("#excel-custom", "href") == KMONG_CUSTOM
               and page.get_attribute("#excel-custom", "target") == "_blank" and "noopener" in (page.get_attribute("#excel-custom", "rel") or "")
@@ -180,6 +184,7 @@ def main():
         check("라이브 데스크톱: 기본 진단 제한(blocked)", dp.get_attribute("#j-status", "data-status") == "blocked", "")
         dp.click("#tab-info"); dp.wait_for_timeout(250)
         check("라이브 데스크톱: #kit9-card 링크 R5A-t", dp.get_attribute("#kit9-card a", "href") == LATPEED, dp.get_attribute("#kit9-card a", "href"))
+        check("라이브 데스크톱: #kit9-card 크몽 병행 링크 #1001218", dp.locator('#kit9-card a[href="%s"]' % KMONG_KIT9).count() == 1, "")
         check("라이브 데스크톱: 엑셀 맞춤 제작 크몽 #984032 링크", dp.locator("#excel-custom").count() == 1 and dp.get_attribute("#excel-custom", "href") == KMONG_CUSTOM, dp.get_attribute("#excel-custom", "href") if dp.locator("#excel-custom").count() else "missing")
         sw = dp.evaluate("() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)")
         iw = dp.evaluate("() => window.innerWidth")

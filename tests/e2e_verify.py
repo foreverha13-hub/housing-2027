@@ -45,6 +45,7 @@ CROSS = [
 GUIDES = ["guides/2027-jeonse-loan-changes.html", "guides/2027-dsr-cheongyak-guide.html"]
 LATPEED = "https://www.latpeed.com/products/R5A-t"
 KMONG_CUSTOM = "https://kmong.com/gig/984032"
+KMONG_KIT9 = "https://kmong.com/gig/1001218"  # 9호 크몽 병행 판매
 GSC_META = "mv__CUnzqFUcFL1ciuEWTpu5w4YwCf8nHWPSEFSsvF4"
 GSC_FILE = "google275d23a89fcadc84.html"
 FORBIDDEN = ["무조건", "100% 확정", "100% 지급", "반드시 지급", "보장합니다", "확정 보장", "확실히 받", "무조건 받"]
@@ -466,7 +467,9 @@ def main():
         check("가이드 글 링크 2편", glinks == GUIDES, glinks)
         kit_txt = page.inner_text("#kit9-card")
         check("9호 키트 카드: 판매 중 · 24,000원 · 제목 · 지금 바로 받기", all(k in kit_txt for k in ["판매 중", "24,000원", "2027 전세대출 청약 DSR 실전 엑셀 키트", "지금 바로 받기"]) and "출시 예정" not in kit_txt, kit_txt[:100])
-        check("9호 키트 카드 래피드 링크(R5A-t · 새 창 · noopener)", page.locator("#kit9-card a").count() == 1 and page.get_attribute("#kit9-card a", "href") == LATPEED and page.get_attribute("#kit9-card a", "target") == "_blank" and "noopener" in (page.get_attribute("#kit9-card a", "rel") or ""), page.locator("#kit9-card a").count())
+        check("9호 키트 카드 래피드 링크(R5A-t · 새 창 · noopener)", page.locator("#kit9-card a").count() == 2 and page.get_attribute("#kit9-card a", "href") == LATPEED and page.get_attribute("#kit9-card a", "target") == "_blank" and "noopener" in (page.get_attribute("#kit9-card a", "rel") or ""), page.locator("#kit9-card a").count())
+        km9 = page.locator('#kit9-card a[href="%s"]' % KMONG_KIT9)
+        check("9호 키트 카드 크몽 병행 링크(#1001218 · 24,000원 · 새 창 · noopener)", km9.count() == 1 and km9.get_attribute("target") == "_blank" and "noopener" in (km9.get_attribute("rel") or "") and "크몽에서도 받기" in kit_txt and "24,000원" in kit_txt and "승인 대기" not in kit_txt, kit_txt[:140])
         check("엑셀 맞춤 제작 크몽 링크(#984032 · 첫 주문 29,000원~ · 새 창 · noopener)",
               page.locator("#excel-custom").count() == 1 and page.get_attribute("#excel-custom", "href") == KMONG_CUSTOM
               and page.get_attribute("#excel-custom", "target") == "_blank" and "noopener" in (page.get_attribute("#excel-custom", "rel") or "")

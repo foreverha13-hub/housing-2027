@@ -291,6 +291,8 @@ table.data td.delta { color: var(--red); font-weight: 800; }
 .kit-price small { font-size: .76rem; color: #C8D6E6; font-weight: 700; }
 .kit-cta { display: inline-flex; align-items: center; gap: .3rem; padding: .5rem .85rem; border-radius: 12px; background: var(--gold); color: var(--navy-950); font-weight: 900; font-size: .86rem; text-decoration: none; }
 .kit-cta:hover { filter: brightness(1.06); }
+.kit-cta-alt { display: inline-flex; align-items: center; gap: .3rem; padding: .5rem .85rem; border-radius: 12px; background: #FF5A36; color: #fff; font-weight: 900; font-size: .86rem; text-decoration: none; }
+.kit-cta-alt:hover { filter: brightness(1.08); }
 .kit-note { margin: .55rem 0 0; font-size: .74rem; color: #A9BACD; }
 
 .custom-excel { display: flex; gap: .65rem; align-items: center; text-decoration: none; padding: .65rem .75rem; margin-top: .95rem; border: 1px solid #FFD0C2; border-radius: 14px; background: #FFF7F4; }
